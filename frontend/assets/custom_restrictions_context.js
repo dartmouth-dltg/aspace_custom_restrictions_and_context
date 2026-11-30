@@ -92,7 +92,7 @@ class CustomRestrictionsAndContext {
 
   initializeMiniTree() {
     const dataEl = $(`#${this.miniTreeDataSelector}`);
-    // inline partial script and the infinite tree pane handler can both reach here
+    // inline partial script and the tree pane handler can both reach here
     if (dataEl.length === 0 || dataEl.data('initialized')) {
       return;
     }

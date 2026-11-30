@@ -16,8 +16,8 @@ function initializeTree() {
 
   const { repo_uri, app_version } = JSON.parse(repoDataEl.textContent);
 
-  // show pages boot InfiniteTree without keeping a global, so detect it by its container
-  if (typeof InfiniteTree !== 'undefined' && document.querySelector('.infinite-tree-container')) {
+  // show pages boot Tree without keeping a global, so detect it by its container
+  if (typeof Tree !== 'undefined' && document.querySelector('.tree-container')) {
     new CustomRestrictionsInfiniteTree(repo_uri, app_version).initialize();
   }
 

@@ -24,8 +24,8 @@ class CustomRestrictionsInfiniteTree extends CustomRestrictionsTreeBase {
 
     const cfg = this.baseConfig();
     // 5.0: show pages mount a record-linked tree (id 'record-tree-container') and keep no
-    // global; the infinite view uses #infinite-tree-container. Find it by class.
-    const container = document.querySelector('.infinite-tree-container');
+    // global; the infinite view uses #tree-container. Find it by class.
+    const container = document.querySelector('.tree-container');
     if (container) {
       if (!container.id) container.id = 'custom-restrictions-tree-container';
       infiniteTreeCfg.treeSelector = container.id;

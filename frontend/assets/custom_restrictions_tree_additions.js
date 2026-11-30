@@ -50,7 +50,7 @@ class CustomRestrictionsTree {
 
   constructor(repoId) {
     this.repoId = repoId;
-    this.infiniteTreeSelector = 'infinite-tree-container';
+    this.treeSelector = 'tree-container';
     this.nodeSelector = 'a.record-title';
     this.batcher = new CustomRestrictionsBatcher(AS.app_prefix('/plugins/aspace_custom_restrictions_and_context/restrictions'));
     this.mutationConfig = {
@@ -131,13 +131,13 @@ class CustomRestrictionsTree {
     const manipTree = (mutationList, observer) => {
       self.observeTree(mutationList);
     }
-    const infiniteTree = document.getElementById(this.infiniteTreeSelector);
+    const treeContainer = document.getElementById(this.treeSelector);
 
-    if (infiniteTree !== null) {
+    if (treeContainer !== null) {
       const observer = new MutationObserver(manipTree);
-      observer.observe(infiniteTree, this.mutationConfig);
+      observer.observe(treeContainer, this.mutationConfig);
       // nodes may have rendered before the observer attached
-      this.prepareNodes($(infiniteTree).find(this.nodeSelector));
+      this.prepareNodes($(treeContainer).find(this.nodeSelector));
     }
   }
 }
